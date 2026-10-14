@@ -125,6 +125,13 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
 .res-sec{margin-bottom:18px;}
 .res-sec-title{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
 
+/* EDIT INLINE */
+.edit-btn{margin-left:4px;flex-shrink:0;font-size:11px;padding:3px 8px;background:var(--bg);border:none;border-radius:4px;color:var(--t2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;opacity:0;}
+.hook-item:hover .edit-btn{opacity:1;}
+.edit-btn:hover{color:var(--yellow);}
+.editable-text[contenteditable="true"]{outline:1px solid var(--blue);border-radius:4px;padding:2px 4px;background:var(--bg2);min-width:40px;}
+.editing-badge{font-size:10px;color:var(--yellow);margin-left:6px;display:none;}
+
 /* HOOKS */
 .hook-list{display:flex;flex-direction:column;gap:6px;}
 .hook-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;color:var(--t1);display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:border-color .15s;}
@@ -185,6 +192,20 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
 .toast.show{opacity:1;transform:translateY(0);}
 .toast.ok{border-color:var(--green);}
 
+/* FEEDBACK */
+.fb-opt{display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r-sm);cursor:pointer;transition:all .15s;}
+.fb-opt:hover{border-color:var(--blue);}
+.fb-opt.sel{border-color:var(--blue);background:var(--blue-dim);}
+.fb-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;transition:all .15s;}
+.fb-opt.sel .fb-dot{border-color:var(--blue);background:var(--blue);}
+.fb-check{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r-sm);cursor:pointer;transition:all .15s;}
+.fb-check:hover{border-color:var(--blue);}
+.fb-check.sel{border-color:var(--blue);background:var(--blue-dim);}
+.fb-box{width:14px;height:14px;border-radius:3px;border:2px solid var(--border);flex-shrink:0;transition:all .15s;}
+.fb-check.sel .fb-box{border-color:var(--blue);background:var(--blue);}
+.fb-star{width:36px;height:36px;border-radius:8px;background:var(--bg3);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all .15s;}
+.fb-star.sel{background:rgba(210,153,34,.15);border-color:var(--yellow);}
+
 ::-webkit-scrollbar{width:4px;height:4px;}
 ::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:4px;}
 
@@ -212,6 +233,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
     <div class="nav-item" onclick="showSection('library',this)">
       <span>📚</span> Winner Library
       <span class="nav-badge" id="lib-count">0</span>
+    </div>
+    <div class="nav-item" onclick="showSection('feedback',this)" style="margin-top:8px;border:1px solid rgba(45,126,248,0.3);">
+      <span>💬</span> Give Feedback
+      <span class="nav-badge" style="background:rgba(63,185,80,0.15);color:var(--green);">Beta</span>
     </div>
   </nav>
   <div class="sidebar-foot">
@@ -409,14 +434,20 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
               </div>
               <div class="pane" id="pane-brief">
                 <div class="res-sec">
-                  <div class="res-sec-title">UGC Creator Brief</div>
+                  <div class="res-sec-title" style="display:flex;align-items:center;justify-content:space-between;">
+                    UGC Creator Brief
+                    <button onclick="toggleEdit('brief-block',this)" style="font-size:11px;padding:3px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--t2);cursor:pointer;font-family:'DM Sans',sans-serif;">✏️ Edit</button>
+                  </div>
                   <div class="pre-block" id="brief-block"></div>
                 </div>
                 <button class="copy-all-btn" onclick="copyAll('brief')">📋 Copy brief</button>
               </div>
               <div class="pane" id="pane-transcript">
                 <div class="res-sec">
-                  <div class="res-sec-title">Transcript</div>
+                  <div class="res-sec-title" style="display:flex;align-items:center;justify-content:space-between;">
+                    Transcript
+                    <button onclick="toggleEdit('transcript-block',this)" style="font-size:11px;padding:3px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--t2);cursor:pointer;font-family:'DM Sans',sans-serif;">✏️ Edit</button>
+                  </div>
                   <div class="pre-block" id="transcript-block"></div>
                 </div>
                 <button class="copy-all-btn" onclick="copyAll('transcript')">📋 Copy transcript</button>
@@ -434,6 +465,159 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
         <div style="font-size:18px;font-weight:700;">Winner Library</div>
       </div>
       <div id="lib-content"></div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="section" id="sec-feedback">
+      <div style="max-width:640px;margin:0 auto;">
+
+        <!-- HEADER -->
+        <div style="background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:20px;text-align:center;">
+          <div style="font-size:32px;margin-bottom:10px;">⚡</div>
+          <div style="font-size:20px;font-weight:800;margin-bottom:6px;">Help Us Build Better</div>
+          <div style="font-size:13px;color:var(--t2);line-height:1.6;">Aap ki suggestions directly next version mein jayengi. Yeh beta hai — aapka feedback sabse qeemti cheez hai.</div>
+        </div>
+
+        <div id="fb-form">
+
+          <!-- BASIC INFO -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-head"><div class="card-head-title"><div class="card-head-icon">👤</div>Basic Info</div></div>
+            <div class="card-body">
+              <div class="fg"><label>Aapka Naam <span style="color:var(--red)">*</span></label><input class="fi" id="fb-name" placeholder="e.g. Ali Raza" /></div>
+              <div class="fg"><label>WhatsApp Number <span style="color:var(--red)">*</span></label><input class="fi" id="fb-phone" placeholder="+92 300 1234567" /><div class="fhint">Naye features par update bhejenge</div></div>
+              <div class="fg"><label>Email (optional)</label><input class="fi" id="fb-email" placeholder="your@email.com" type="email" /></div>
+              <div class="fg">
+                <label>Aap kya karte hain? <span style="color:var(--red)">*</span></label>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;" id="role-grp">
+                  <div class="fb-opt" onclick="fbSelect(this,'role')" data-val="media_buyer"><div class="fb-dot"></div><span>Media Buyer / Facebook Ads Manager</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'role')" data-val="agency"><div class="fb-dot"></div><span>Agency Owner</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'role')" data-val="dropshipper"><div class="fb-dot"></div><span>Dropshipper / eCommerce</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'role')" data-val="brand"><div class="fb-dot"></div><span>Brand Owner</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'role')" data-val="freelancer"><div class="fb-dot"></div><span>Freelancer / Content Creator</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'role')" data-val="other"><div class="fb-dot"></div><span>Other</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- USAGE -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-head"><div class="card-head-title"><div class="card-head-icon">🔬</div>Tool Usage</div></div>
+            <div class="card-body">
+              <div class="fg">
+                <label>Tool try kiya? <span style="color:var(--red)">*</span></label>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;" id="tried-grp">
+                  <div class="fb-opt" onclick="fbSelect(this,'tried')" data-val="yes_full"><div class="fb-dot"></div><span>Haan — poora use kiya</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'tried')" data-val="yes_partial"><div class="fb-dot"></div><span>Haan — thoda try kiya</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'tried')" data-val="no"><div class="fb-dot"></div><span>Nahi — access nahi hua</span></div>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Overall Rating</label>
+                <div style="display:flex;gap:8px;margin-top:6px;" id="stars-row">
+                  <div class="fb-star" onclick="fbStar(1)">⭐</div>
+                  <div class="fb-star" onclick="fbStar(2)">⭐</div>
+                  <div class="fb-star" onclick="fbStar(3)">⭐</div>
+                  <div class="fb-star" onclick="fbStar(4)">⭐</div>
+                  <div class="fb-star" onclick="fbStar(5)">⭐</div>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Kya achha laga?</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;" id="liked-grp">
+                  <div class="fb-check" onclick="fbToggle(this)" data-val="hooks"><div class="fb-box"></div><span style="font-size:12px">Hook Variations</span></div>
+                  <div class="fb-check" onclick="fbToggle(this)" data-val="script"><div class="fb-box"></div><span style="font-size:12px">Script with Durations</span></div>
+                  <div class="fb-check" onclick="fbToggle(this)" data-val="brief"><div class="fb-box"></div><span style="font-size:12px">UGC Creator Brief</span></div>
+                  <div class="fb-check" onclick="fbToggle(this)" data-val="angles"><div class="fb-box"></div><span style="font-size:12px">Angle Analysis</span></div>
+                  <div class="fb-check" onclick="fbToggle(this)" data-val="speed"><div class="fb-box"></div><span style="font-size:12px">Speed</span></div>
+                  <div class="fb-check" onclick="fbToggle(this)" data-val="design"><div class="fb-box"></div><span style="font-size:12px">Design / UI</span></div>
+                </div>
+              </div>
+              <div class="fg"><label>Kya missing tha ya improve hona chahiye?</label><textarea class="fi" id="fb-improve" rows="3" placeholder="e.g. PDF download theek se nahi hoi, zyada hooks chahiye the..."></textarea></div>
+            </div>
+          </div>
+
+          <!-- WORKFLOW -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-head"><div class="card-head-title"><div class="card-head-icon">⚙️</div>Aapka Current Workflow</div></div>
+            <div class="card-body">
+              <div class="fg">
+                <label>Abhi winning creatives kaise analyze karte hain?</label>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;" id="current-grp">
+                  <div class="fb-opt" onclick="fbSelect(this,'current')" data-val="manually"><div class="fb-dot"></div><span>Manually dekh ke note karta hoon</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'current')" data-val="chatgpt"><div class="fb-dot"></div><span>ChatGPT / Claude manually</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'current')" data-val="tools"><div class="fb-dot"></div><span>Doosre tools (Foreplay, etc)</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'current')" data-val="nothing"><div class="fb-dot"></div><span>Analyze nahi karta</span></div>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Weekly creative analysis mein kitna time lagta hai?</label>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;" id="time-grp">
+                  <div class="fb-opt" onclick="fbSelect(this,'time')" data-val="less1"><div class="fb-dot"></div><span>1 ghante se kam</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'time')" data-val="1to3"><div class="fb-dot"></div><span>1–3 ghante</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'time')" data-val="3to7"><div class="fb-dot"></div><span>3–7 ghante</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'time')" data-val="7plus"><div class="fb-dot"></div><span>7+ ghante</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRICING -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-head"><div class="card-head-title"><div class="card-head-icon">💰</div>Pricing</div></div>
+            <div class="card-body">
+              <div class="fg">
+                <label>Kya aap is tool ke liye pay karenge? <span style="color:var(--red)">*</span></label>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;" id="pay-grp">
+                  <div class="fb-opt" onclick="fbSelect(this,'pay')" data-val="yes_now"><div class="fb-dot"></div><span>Haan — abhi bhi dene ko tayar hoon</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'pay')" data-val="yes_later"><div class="fb-dot"></div><span>Haan — zyada features ke baad</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'pay')" data-val="maybe"><div class="fb-dot"></div><span>Shayad — price par depend karta hai</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'pay')" data-val="no"><div class="fb-dot"></div><span>Nahi — sirf free use karoonga</span></div>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Kitna price theek lagta hai monthly?</label>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;" id="price-grp">
+                  <div class="fb-opt" onclick="fbSelect(this,'price')" data-val="free"><div class="fb-dot"></div><span>Free only</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'price')" data-val="500"><div class="fb-dot"></div><span>Rs. 500–1,000/month (~$2–4)</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'price')" data-val="2000"><div class="fb-dot"></div><span>Rs. 2,000–3,000/month (~$7–10)</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'price')" data-val="5000"><div class="fb-dot"></div><span>Rs. 5,000+/month (~$18+)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUGGESTIONS -->
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-head"><div class="card-head-title"><div class="card-head-icon">💡</div>Suggestions</div></div>
+            <div class="card-body">
+              <div class="fg"><label>Kaunsa feature is tool ko must-have bana dega?</label><textarea class="fi" id="fb-feature" rows="3" placeholder="e.g. Kash yeh actual video ko dekh ke analyze kar sakta, ya competitor ads bhi dikhaye..."></textarea></div>
+              <div class="fg"><label>Koi aur feedback?</label><textarea class="fi" id="fb-other" rows="3" placeholder="Kuch bhi share karein..."></textarea></div>
+              <div class="fg">
+                <label>Doosron ko recommend karenge?</label>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;" id="rec-grp">
+                  <div class="fb-opt" onclick="fbSelect(this,'rec')" data-val="yes"><div class="fb-dot"></div><span>Haan — zaroor</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'rec')" data-val="maybe"><div class="fb-dot"></div><span>Shayad — agar improve hua</span></div>
+                  <div class="fb-opt" onclick="fbSelect(this,'rec')" data-val="no"><div class="fb-dot"></div><span>Nahi</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="submitFeedback()" style="width:100%;padding:14px;background:var(--blue);color:#fff;border:none;border-radius:var(--r-sm);font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">
+            Submit Feedback →
+          </button>
+        </div>
+
+        <!-- SUCCESS -->
+        <div id="fb-success" style="display:none;text-align:center;padding:60px 20px;">
+          <div style="font-size:52px;margin-bottom:16px;">🎉</div>
+          <div style="font-size:20px;font-weight:700;margin-bottom:8px;">Shukriya!</div>
+          <div style="font-size:14px;color:var(--t2);line-height:1.7;">Aapka feedback record ho gaya. Naye features par WhatsApp par update bhejenge.<br><br><strong style="color:var(--blue)">— Zidish Team</strong></div>
+        </div>
+
+      </div>
     </div>
 
   </div>
@@ -464,7 +648,7 @@ function showSection(id, el) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('sec-' + id).classList.add('active');
   el.classList.add('active');
-  const map = {analyze:['Analyze Creative','Reverse engineer your winning ad'], library:['Winner Library','Your saved winning creatives']};
+  const map = {analyze:['Analyze Creative','Reverse engineer your winning ad'], library:['Winner Library','Your saved winning creatives'], feedback:['Give Feedback','Help us build a better tool']};
   document.getElementById('pg-title').textContent = map[id][0];
   document.getElementById('pg-sub').textContent = map[id][1];
   if (id === 'library') renderLibrary();
@@ -666,8 +850,9 @@ function renderResults(r) {
   document.getElementById('orig-hook').innerHTML = `
     <div class="hook-item" style="border-color:var(--blue);background:var(--blue-dim)">
       <span class="hook-num">★</span>
-      <span style="flex:1">${r.original_hook}</span>
-      <button class="copy-btn" onclick="copyText('${r.original_hook.replace(/'/g,"\\'")}',this)">Copy</button>
+      <span class="editable-text" style="flex:1" id="orig-hook-text">${r.original_hook}</span>
+      <button class="edit-btn" onclick="toggleEdit('orig-hook-text',this)">✏️</button>
+      <button class="copy-btn" onclick="copyText(document.getElementById('orig-hook-text').innerText,this)">Copy</button>
     </div>`;
 
   // Hook variations
@@ -675,8 +860,9 @@ function renderResults(r) {
   document.getElementById('hook-vars').innerHTML = r.hook_variations.map((h,i) => `
     <div class="hook-item">
       <span class="hook-num">${String(i+1).padStart(2,'0')}</span>
-      <span style="flex:1">${h}</span>
-      <button class="copy-btn" onclick="copyText('${h.replace(/'/g,"\\'")}',this)">Copy</button>
+      <span class="editable-text" style="flex:1" id="hook-var-${i}">${h}</span>
+      <button class="edit-btn" onclick="toggleEdit('hook-var-${i}',this)">✏️</button>
+      <button class="copy-btn" onclick="copyText(document.getElementById('hook-var-${i}').innerText,this)">Copy</button>
     </div>`).join('');
 
   // Analysis
@@ -706,27 +892,39 @@ function renderResults(r) {
   document.getElementById('angle-vars').innerHTML = (r.angle_variations||[]).map((a,i) => `
     <div class="hook-item">
       <span class="hook-num">${String(i+1).padStart(2,'0')}</span>
-      <span style="flex:1">${a}</span>
-      <button class="copy-btn" onclick="copyText('${a.replace(/'/g,"\\'")}',this)">Copy</button>
+      <span class="editable-text" style="flex:1" id="angle-var-${i}">${a}</span>
+      <button class="edit-btn" onclick="toggleEdit('angle-var-${i}',this)">✏️</button>
+      <button class="copy-btn" onclick="copyText(document.getElementById('angle-var-${i}').innerText,this)">Copy</button>
     </div>`).join('');
 
   // Script
   const secColors = {HOOK:'var(--blue)',PROBLEM:'var(--red)',SOLUTION:'var(--green)',CTA:'var(--yellow)'};
-  document.getElementById('script-content').innerHTML = (r.script||[]).map(s => `
+  document.getElementById('script-content').innerHTML = (r.script||[]).map((s,si) => `
     <div class="script-block">
       <div class="script-head">
         <span class="script-section-badge" style="color:${secColors[s.section]||'var(--blue)'}">${s.section}</span>
         <span class="script-time">${s.time}</span>
         <span class="script-dur">${s.duration}</span>
       </div>
-      <div class="script-content" style="padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <div><div class="script-col-lbl">Words / Script</div><div class="script-col-val">${s.words}</div></div>
-        <div><div class="script-col-lbl">Camera / Visual</div><div class="script-col-val">${s.visual}</div><div class="script-note">${s.tone_note}</div></div>
+      <div style="padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <div class="script-col-lbl" style="display:flex;align-items:center;justify-content:space-between;">
+            Words / Script
+            <button class="edit-btn" style="opacity:1;font-size:10px;padding:2px 6px;" onclick="toggleEdit('script-words-${si}',this)">✏️ Edit</button>
+          </div>
+          <div class="editable-text script-col-val" id="script-words-${si}">${s.words}</div>
+        </div>
+        <div>
+          <div class="script-col-lbl">Camera / Visual</div>
+          <div class="script-col-val">${s.visual}</div>
+          <div class="script-note">${s.tone_note}</div>
+        </div>
       </div>
     </div>`).join('');
 
-  // Brief & Transcript
+  // Brief & Transcript — editable
   document.getElementById('brief-block').textContent = r.ugc_brief || '';
+  document.getElementById('brief-block').id = 'brief-block';
   document.getElementById('transcript-block').textContent = r.transcript || '';
 }
 
@@ -764,6 +962,31 @@ function loadFromLib(i) {
   showSection('analyze', document.querySelectorAll('.nav-item')[0]);
 }
 
+// ——— EDIT INLINE ———
+function toggleEdit(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const isEditing = el.contentEditable === 'true';
+  if (isEditing) {
+    el.contentEditable = 'false';
+    btn.textContent = '✏️ Edit';
+    btn.style.color = '';
+    toast('Changes saved', true);
+  } else {
+    el.contentEditable = 'true';
+    el.focus();
+    btn.textContent = '✅ Done';
+    btn.style.color = 'var(--green)';
+    // Move cursor to end
+    const range = document.createRange();
+    const sel = window.getSelection();
+    range.selectNodeContents(el);
+    range.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+}
+
 // ——— COPY ———
 function copyText(text, btn) {
   navigator.clipboard.writeText(text);
@@ -772,12 +995,22 @@ function copyText(text, btn) {
 
 function copyAll(type) {
   if (!currentResults) return;
+  const r = currentResults;
   let text = '';
-  if (type === 'hooks') text = 'WINNER HOOK:\n' + currentResults.original_hook + '\n\nVARIATIONS:\n' + (currentResults.hook_variations||[]).map((h,i) => `${i+1}. ${h}`).join('\n');
-  else if (type === 'angles') text = 'WINNING ANGLE:\n' + currentResults.winning_angle + '\n\nVARIATIONS:\n' + (currentResults.angle_variations||[]).map((a,i) => `${i+1}. ${a}`).join('\n');
-  else if (type === 'script') text = (currentResults.script||[]).map(s => `[${s.section}] ${s.time} (${s.duration})\nSAY: ${s.words}\nSHOW: ${s.visual}\nNOTE: ${s.tone_note}`).join('\n\n');
-  else if (type === 'brief') text = currentResults.ugc_brief || '';
-  else if (type === 'transcript') text = currentResults.transcript || '';
+  if (type === 'hooks') {
+    const hook = document.getElementById('orig-hook-text')?.innerText || r.original_hook;
+    const vars = r.hook_variations.map((_,i) => document.getElementById('hook-var-'+i)?.innerText || r.hook_variations[i]);
+    text = 'WINNER HOOK:\n' + hook + '\n\nVARIATIONS:\n' + vars.map((h,i) => `${i+1}. ${h}`).join('\n');
+  } else if (type === 'angles') {
+    const angles = (r.angle_variations||[]).map((_,i) => document.getElementById('angle-var-'+i)?.innerText || r.angle_variations[i]);
+    text = 'WINNING ANGLE:\n' + r.winning_angle + '\n\nVARIATIONS:\n' + angles.map((a,i) => `${i+1}. ${a}`).join('\n');
+  } else if (type === 'script') {
+    text = (r.script||[]).map((s,i) => {
+      const words = document.getElementById('script-words-'+i)?.innerText || s.words;
+      return `[${s.section}] ${s.time} (${s.duration})\nSAY: ${words}\nSHOW: ${s.visual}\nNOTE: ${s.tone_note}`;
+    }).join('\n\n');
+  } else if (type === 'brief') text = document.getElementById('brief-block')?.innerText || r.ugc_brief || '';
+  else if (type === 'transcript') text = document.getElementById('transcript-block')?.innerText || r.transcript || '';
   navigator.clipboard.writeText(text);
   toast('Copied!', true);
 }
@@ -786,6 +1019,14 @@ function copyAll(type) {
 function doExport() {
   if (!currentResults) { toast('Analyze a creative first'); return; }
   const r = currentResults;
+
+  // Get edited content from DOM (user may have edited)
+  const editedHook = document.getElementById('orig-hook-text')?.innerText || r.original_hook;
+  const editedHookVars = r.hook_variations.map((_,i) => document.getElementById('hook-var-'+i)?.innerText || r.hook_variations[i]);
+  const editedAngles = (r.angle_variations||[]).map((_,i) => document.getElementById('angle-var-'+i)?.innerText || r.angle_variations[i]);
+  const editedBrief = document.getElementById('brief-block')?.innerText || r.ugc_brief;
+  const editedTranscript = document.getElementById('transcript-block')?.innerText || r.transcript;
+  const editedScript = (r.script||[]).map((s,i) => ({...s, words: document.getElementById('script-words-'+i)?.innerText || s.words}));
 
   const htmlContent = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${r.name}</title>
   <style>
@@ -814,10 +1055,10 @@ function doExport() {
   <button class="print-btn no-print" onclick="window.print()">🖨️ Save as PDF</button>
 
   <h3>⭐ Original Winning Hook</h3>
-  <div class="hook winner">★ ${r.original_hook}</div>
+  <div class="hook winner">★ ${editedHook}</div>
 
-  <h3>🪝 Hook Variations (${(r.hook_variations||[]).length})</h3>
-  ${(r.hook_variations||[]).map((h,i)=>`<div class="hook">${i+1}. ${h}</div>`).join('')}
+  <h3>🪝 Hook Variations (${editedHookVars.length})</h3>
+  ${editedHookVars.map((h,i)=>`<div class="hook">${i+1}. ${h}</div>`).join('')}
 
   <h3>🔍 Creative Analysis</h3>
   <div class="sg">
@@ -825,7 +1066,7 @@ function doExport() {
   </div>
 
   <h3>🎬 Script with Durations</h3>
-  ${(r.script||[]).map(s=>`
+  ${editedScript.map(s=>`
     <div class="sb">
       <div class="sb-head">${s.section} &nbsp;·&nbsp; ${s.time} &nbsp;·&nbsp; ${s.duration}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -838,13 +1079,13 @@ function doExport() {
   <div class="hook" style="border-color:#3FB950;background:#f0fff4">${r.winning_angle}</div>
 
   <h3>🎯 Angle Variations</h3>
-  ${(r.angle_variations||[]).map((a,i)=>`<div class="hook" style="border-color:#3FB950;background:#f0fff4">${i+1}. ${a}</div>`).join('')}
+  ${editedAngles.map((a,i)=>`<div class="hook" style="border-color:#3FB950;background:#f0fff4">${i+1}. ${a}</div>`).join('')}
 
   <h3>📋 UGC Creator Brief</h3>
-  <pre>${r.ugc_brief}</pre>
+  <pre>${editedBrief}</pre>
 
   <h3>📝 Transcript</h3>
-  <pre>${r.transcript}</pre>
+  <pre>${editedTranscript}</pre>
 
   <div class="footer">Generated by CreativeIQ · Powered by Zidish</div>
   </body></html>`;
@@ -882,6 +1123,64 @@ function toast(msg, ok) {
 }
 
 renderLibrary();
+
+// ——— FEEDBACK ———
+let fbStarVal = 0;
+const fbData = {};
+
+function fbSelect(el, group) {
+  document.querySelectorAll(`[id="${group}-grp"] .fb-opt`).forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  fbData[group] = el.dataset.val;
+}
+
+function fbToggle(el) {
+  el.classList.toggle('sel');
+}
+
+function fbStar(n) {
+  fbStarVal = n;
+  document.querySelectorAll('.fb-star').forEach((s, i) => s.classList.toggle('sel', i < n));
+}
+
+function submitFeedback() {
+  const name = document.getElementById('fb-name').value.trim();
+  const phone = document.getElementById('fb-phone').value.trim();
+  if (!name) { toast('Naam zaroor likhein'); return; }
+  if (!phone) { toast('WhatsApp number zaroor likhein'); return; }
+  if (!fbData.role) { toast('Apna role select karein'); return; }
+  if (!fbData.tried) { toast('Batayen ke tool try kiya ya nahi'); return; }
+  if (!fbData.pay) { toast('Pricing question ka jawab dein'); return; }
+
+  const liked = Array.from(document.querySelectorAll('#liked-grp .fb-check.sel')).map(e => e.dataset.val).join(', ');
+
+  const entry = {
+    name, phone,
+    email: document.getElementById('fb-email').value,
+    role: fbData.role,
+    tried: fbData.tried,
+    rating: fbStarVal,
+    liked,
+    improve: document.getElementById('fb-improve').value,
+    current_workflow: fbData.current || '',
+    time_spent: fbData.time || '',
+    will_pay: fbData.pay,
+    price_range: fbData.price || '',
+    feature_request: document.getElementById('fb-feature').value,
+    other: document.getElementById('fb-other').value,
+    recommend: fbData.rec || '',
+    submitted_at: new Date().toISOString()
+  };
+
+  // Save locally
+  const all = JSON.parse(localStorage.getItem('ciq_feedback') || '[]');
+  all.push(entry);
+  localStorage.setItem('ciq_feedback', JSON.stringify(all));
+
+  document.getElementById('fb-form').style.display = 'none';
+  document.getElementById('fb-success').style.display = 'block';
+  window.scrollTo(0, 0);
+}
 </script>
 </body>
 </html>
