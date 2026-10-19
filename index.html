@@ -125,6 +125,50 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
 .res-sec{margin-bottom:18px;}
 .res-sec-title{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
 
+/* HOOK SCORE */
+.hook-score{display:flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0;}
+.score-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;font-family:'DM Mono',monospace;}
+.score-high{background:rgba(63,185,80,0.15);color:var(--green);}
+.score-mid{background:rgba(210,153,34,0.15);color:var(--yellow);}
+.score-low{background:rgba(248,81,73,0.15);color:var(--red);}
+.score-verdict{font-size:10px;color:var(--t3);max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* HOOK CHECKBOX */
+.hook-checkbox{width:16px;height:16px;border-radius:4px;border:2px solid var(--border);flex-shrink:0;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;}
+.hook-item.checked .hook-checkbox{background:var(--blue);border-color:var(--blue);}
+.hook-item.checked .hook-checkbox::after{content:'✓';color:#fff;font-size:10px;font-weight:700;}
+.hook-item.checked{border-color:var(--blue);background:rgba(45,126,248,0.06);}
+
+/* MULTI SCRIPT BTN */
+.btn-gen-scripts{width:100%;padding:11px;background:var(--bg3);color:var(--blue);border:1.5px solid var(--blue);border-radius:var(--r-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:12px;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-gen-scripts:hover{background:var(--blue-dim);}
+.btn-gen-scripts:disabled{opacity:0.5;cursor:not-allowed;}
+.selected-count{font-size:11px;color:var(--t2);margin-top:6px;text-align:center;}
+
+/* MULTI SCRIPT RESULT */
+.mscript-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);margin-bottom:14px;overflow:hidden;}
+.mscript-head{padding:12px 16px;background:var(--blue-dim);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.mscript-hook-text{font-size:13px;font-weight:600;color:var(--t1);flex:1;}
+.mscript-body{padding:14px 16px;}
+
+/* IMAGE TAB */
+.img-preview{width:100%;border-radius:var(--r);border:1px solid var(--border);margin-bottom:12px;display:none;}
+.img-placeholder{background:var(--bg3);border:1.5px dashed var(--border);border-radius:var(--r);padding:32px 20px;text-align:center;margin-bottom:12px;}
+.img-prompt-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px;font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:12px;}
+.btn-gen-img{width:100%;padding:11px;background:linear-gradient(135deg,#2D7EF8,#8B5CF6);color:#fff;border:none;border-radius:var(--r-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .15s;}
+.btn-gen-img:hover{opacity:0.9;}
+.btn-gen-img:disabled{opacity:0.5;cursor:not-allowed;}
+
+/* COMPETITOR */
+.comp-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px;}
+.comp-section-title{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.gap-item{background:var(--green-dim);border:1px solid rgba(63,185,80,0.2);border-radius:var(--r-sm);padding:8px 12px;font-size:13px;color:var(--t1);margin-bottom:6px;}
+.counter-hook{background:var(--blue-dim);border:1px solid rgba(45,126,248,0.2);border-radius:var(--r-sm);padding:8px 12px;font-size:13px;color:var(--t1);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+
+/* WHATSAPP BTN */
+.btn-whatsapp{padding:8px 16px;background:#25D366;color:#fff;border:none;border-radius:var(--r-sm);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px;transition:opacity .15s;}
+.btn-whatsapp:hover{opacity:0.9;}
+
 /* EDIT INLINE */
 .edit-btn{margin-left:4px;flex-shrink:0;font-size:11px;padding:3px 8px;background:var(--bg);border:none;border-radius:4px;color:var(--t2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;opacity:0;}
 .hook-item:hover .edit-btn{opacity:1;}
@@ -228,11 +272,15 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
   <nav class="nav">
     <div class="nav-lbl">Workspace</div>
     <div class="nav-item active" onclick="showSection('analyze',this)">
-      <span>🔬</span> Analyze Creative
+      <span>🏆</span> Winner Breakdown
     </div>
     <div class="nav-item" onclick="showSection('library',this)">
       <span>📚</span> Winner Library
       <span class="nav-badge" id="lib-count">0</span>
+    </div>
+    <div class="nav-item" onclick="showSection('competitor',this)">
+      <span>🕵️</span> Competitor Spy
+      <span class="nav-badge" style="background:rgba(248,81,73,0.15);color:#F85149;">New</span>
     </div>
     <div class="nav-item" onclick="showSection('feedback',this)" style="margin-top:8px;border:1px solid rgba(45,126,248,0.3);">
       <span>💬</span> Give Feedback
@@ -250,8 +298,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
 <main class="main">
   <div class="topbar">
     <div>
-      <div class="page-title" id="pg-title">Analyze Creative</div>
-      <div class="page-sub" id="pg-sub">Reverse engineer your winning ad</div>
+      <div class="page-title" id="pg-title">Winner Breakdown</div>
+      <div class="page-sub" id="pg-sub">Reverse engineer your winning ad — hooks, script, angles</div>
     </div>
     <div class="topbar-r">
       <div class="credits">Today: <span id="cr-used">0</span>/5 analyzed</div>
@@ -373,10 +421,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
               <div class="progress-bar" id="prog-bar"></div>
             </div>
             <div class="load-steps">
-              <div class="ls active" id="s1"><div class="ls-dot"></div><span style="flex:1">Fetching ad content</span></div>
-              <div class="ls" id="s2"><div class="ls-dot"></div><span style="flex:1">Transcribing audio</span></div>
-              <div class="ls" id="s3"><div class="ls-dot"></div><span style="flex:1">Extracting hooks & angles</span></div>
-              <div class="ls" id="s4"><div class="ls-dot"></div><span style="flex:1">Generating variations</span></div>
+              <div class="ls active" id="s1"><div class="ls-dot"></div><span style="flex:1">Processing creative...</span></div>
+              <div class="ls" id="s2"><div class="ls-dot"></div><span style="flex:1">Transcribing audio (Whisper)</span></div>
+              <div class="ls" id="s3"><div class="ls-dot"></div><span style="flex:1">Analyzing visuals (Claude Vision)</span></div>
+              <div class="ls" id="s4"><div class="ls-dot"></div><span style="flex:1">Extracting hooks & angles</span></div>
               <div class="ls" id="s5"><div class="ls-dot"></div><span style="flex:1">Building script & brief</span></div>
             </div>
             <div class="load-timer">⏱ <span id="timer">0s</span> &nbsp;·&nbsp; Usually 15–30 seconds</div>
@@ -388,8 +436,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
               <button class="res-tab" onclick="switchTab('analysis',this)">🔍 Analysis</button>
               <button class="res-tab" onclick="switchTab('angles',this)">🎯 Angles</button>
               <button class="res-tab" onclick="switchTab('script',this)">🎬 Script</button>
+              <button class="res-tab" onclick="switchTab('image',this)">🖼️ Image Ad</button>
               <button class="res-tab" onclick="switchTab('brief',this)">📋 Brief</button>
-              <button class="res-tab" onclick="switchTab('transcript',this)">📝 Script</button>
+              <button class="res-tab" onclick="switchTab('transcript',this)">📝 Transcript</button>
               <button class="res-tab" style="color:var(--yellow);border-bottom:2px solid transparent;flex-shrink:0;" onclick="doExport()">⬇ PDF</button>
             </div>
             <div class="res-body">
@@ -403,6 +452,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
                   <div class="hook-list" id="hook-vars"></div>
                 </div>
                 <button class="copy-all-btn" onclick="copyAll('hooks')">📋 Copy all hooks</button>
+                <div class="selected-count" id="selected-count">0 hooks selected</div>
+                <button class="btn-gen-scripts" id="gen-scripts-btn" onclick="generateMultiScripts()">
+                  🎬 Generate Scripts for Selected Hooks
+                </button>
+                <div id="multi-scripts-result" style="margin-top:14px;display:none;"></div>
               </div>
               <div class="pane" id="pane-analysis">
                 <div class="res-sec">
@@ -432,6 +486,28 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
                 </div>
                 <button class="copy-all-btn" onclick="copyAll('script')">📋 Copy script</button>
               </div>
+              <!-- IMAGE AD PANE -->
+              <div class="pane" id="pane-image">
+                <div class="res-sec">
+                  <div class="res-sec-title">AI Image Ad Generator</div>
+                  <div class="img-placeholder" id="img-placeholder">
+                    <div style="font-size:32px;margin-bottom:8px;">🖼️</div>
+                    <div style="font-size:13px;color:var(--t2);">AI aapke winner ad ke liye image banayega</div>
+                    <div style="font-size:11px;color:var(--t3);margin-top:4px;">Product photo professionally designed</div>
+                  </div>
+                  <img id="img-result" class="img-preview" alt="Generated Ad" />
+                  <div class="img-prompt-box" id="img-prompt-display"></div>
+                  <div class="fg">
+                    <label style="font-size:12px;font-weight:500;color:var(--t2);margin-bottom:6px;display:block;">Customize prompt (optional)</label>
+                    <input class="fi" id="img-custom-prompt" placeholder="Add details: e.g. 'white background, woman holding product'" />
+                  </div>
+                  <button class="btn-gen-img" id="gen-img-btn" onclick="generateImage()">
+                    ✨ Generate Image Ad
+                  </button>
+                  <div style="font-size:11px;color:var(--t3);text-align:center;margin-top:8px;">Powered by Stable Diffusion · Free</div>
+                </div>
+              </div>
+
               <div class="pane" id="pane-brief">
                 <div class="res-sec">
                   <div class="res-sec-title" style="display:flex;align-items:center;justify-content:space-between;">
@@ -440,7 +516,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
                   </div>
                   <div class="pre-block" id="brief-block"></div>
                 </div>
-                <button class="copy-all-btn" onclick="copyAll('brief')">📋 Copy brief</button>
+                <div style="display:flex;gap:8px;margin-top:12px;">
+                  <button class="copy-all-btn" style="flex:1;margin-top:0;" onclick="copyAll('brief')">📋 Copy brief</button>
+                  <button class="btn-whatsapp" onclick="shareWhatsApp()">📱 WhatsApp</button>
+                </div>
               </div>
               <div class="pane" id="pane-transcript">
                 <div class="res-sec">
@@ -456,6 +535,62 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
           </div>
         </div>
 
+      </div>
+    </div>
+
+    <!-- COMPETITOR SPY -->
+    <div class="section" id="sec-competitor">
+      <div style="max-width:900px;">
+        <div style="margin-bottom:20px;">
+          <div style="font-size:18px;font-weight:700;margin-bottom:4px;">🕵️ Competitor Ad Spy</div>
+          <div style="font-size:13px;color:var(--t2);">Competitor ka Facebook page URL dalo — unki ad strategy analyze karo</div>
+        </div>
+
+        <div class="two-col" style="align-items:start;">
+          <!-- INPUT -->
+          <div class="card">
+            <div class="card-head"><div class="card-head-title"><div class="card-head-icon">🔗</div>Competitor Details</div></div>
+            <div class="card-body">
+              <div class="fg">
+                <label>Competitor Facebook Page URL</label>
+                <input class="fi" id="comp-url" placeholder="https://facebook.com/competitorpage" />
+                <div class="fhint">Ya sirf page name: facebook.com/brandname</div>
+              </div>
+              <div class="fg">
+                <label>Niche / Industry <span style="font-size:11px;color:var(--t3);font-weight:400;">(optional — AI auto-detect karega)</span></label>
+                <input class="fi" id="comp-niche" placeholder="e.g. Skincare, Kids Toys, Fitness..." />
+              </div>
+              <div class="wyg" style="margin-bottom:14px;">
+                <div class="wyg-title">Aapko milega</div>
+                <div class="wyg-grid">
+                  <div class="wyg-item"><span>✓</span> Top hooks they use</div>
+                  <div class="wyg-item"><span>✓</span> Main ad angles</div>
+                  <div class="wyg-item"><span>✓</span> Gaps they miss</div>
+                  <div class="wyg-item"><span>✓</span> Counter hooks</div>
+                </div>
+              </div>
+              <button class="btn-analyze" id="comp-btn" onclick="runCompetitorSpy()">
+                🕵️ Spy on Competitor
+              </button>
+            </div>
+          </div>
+
+          <!-- OUTPUT -->
+          <div class="card" style="min-height:300px;">
+            <div class="card-head"><div class="card-head-title"><div class="card-head-icon">📊</div>Competitor Analysis</div></div>
+            <div id="comp-empty" class="out-empty">
+              <div class="ei">🕵️</div>
+              <div class="et">No analysis yet</div>
+              <div class="es">Competitor ka URL dalo aur Spy dabao</div>
+            </div>
+            <div id="comp-loading" style="display:none;" class="out-loading">
+              <div style="font-size:32px;margin-bottom:10px;">🔍</div>
+              <div style="font-size:14px;font-weight:600;margin-bottom:4px;">Analyzing competitor...</div>
+              <div style="font-size:12px;color:var(--t2);">Ad strategy reverse engineering...</div>
+            </div>
+            <div id="comp-result" style="display:none;padding:18px;"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -648,7 +783,7 @@ function showSection(id, el) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('sec-' + id).classList.add('active');
   el.classList.add('active');
-  const map = {analyze:['Analyze Creative','Reverse engineer your winning ad'], library:['Winner Library','Your saved winning creatives'], feedback:['Give Feedback','Help us build a better tool']};
+  const map = {analyze:['Winner Breakdown','Reverse engineer your winning ad — hooks, script, angles'], library:['Winner Library','Your saved winning creatives'], competitor:['Competitor Spy','Analyze competitor ad strategy'], feedback:['Give Feedback','Help us build a better tool']};
   document.getElementById('pg-title').textContent = map[id][0];
   document.getElementById('pg-sub').textContent = map[id][1];
   if (id === 'library') renderLibrary();
@@ -770,6 +905,34 @@ async function doAnalyze() {
   btn.textContent = '⏳ Analyzing...';
   startLoading();
 
+  // Step 1: If video uploaded — transcribe first
+  let realTranscript = null;
+  let visualDescription = null;
+
+  if (inputMode === 'upload' && selectedFile) {
+    const isVideo = selectedFile.type.startsWith('video/') || selectedFile.type.startsWith('audio/');
+    const isImage = selectedFile.type.startsWith('image/');
+
+    if (isVideo || isImage) {
+      // Unified transcribe endpoint — handles both Whisper + Vision
+      try {
+        const formData = new FormData();
+        formData.append('file', selectedFile);
+        const tRes = await fetch(BACKEND + '/transcribe', {
+          method: 'POST',
+          body: formData
+        });
+        if (tRes.ok) {
+          const tData = await tRes.json();
+          if (tData.transcript) realTranscript = tData.transcript;
+          if (tData.visual_description) visualDescription = tData.visual_description;
+        }
+      } catch(e) {
+        console.log('Media analysis failed, continuing:', e.message);
+      }
+    }
+  }
+
   // Build hook placeholders
   const hookArr = Array.from({length: hookCount}, (_, i) => `"unique scroll-stopping hook ${i+1} for ${niche}"`).join(', ');
 
@@ -803,12 +966,19 @@ Return ONLY this JSON (no text outside):
 
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
-    const res = await fetch('https://creativeiq.up.railway.app/analyze', {
+    const timeout = setTimeout(() => controller.abort(), 120000);
+    const res = await fetch(BACKEND + '/analyze', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       signal: controller.signal,
-      body: JSON.stringify({ niche, input_content: inputContent, hook_count: hookCount, language: lang })
+      body: JSON.stringify({
+        niche,
+        input_content: inputContent,
+        hook_count: hookCount,
+        language: lang,
+        transcript: realTranscript,
+        visual_description: visualDescription
+      })
     });
     clearTimeout(timeout);
     if (!res.ok) {
@@ -857,13 +1027,33 @@ function renderResults(r) {
 
   // Hook variations
   document.getElementById('var-title').textContent = r.hook_variations.length + ' Hook Variations';
-  document.getElementById('hook-vars').innerHTML = r.hook_variations.map((h,i) => `
-    <div class="hook-item">
+  const scores = r.hook_scores || [];
+  document.getElementById('hook-vars').innerHTML = r.hook_variations.map((h,i) => {
+    const sc = scores[i] || {};
+    const score = sc.score || 0;
+    const scoreClass = score >= 7.5 ? 'score-high' : score >= 5 ? 'score-mid' : 'score-low';
+    const scoreStr = score ? score.toFixed(1) : '–';
+    return `<div class="hook-item" id="hook-wrap-${i}" onclick="toggleHookCheck(${i})">
+      <div class="hook-checkbox" id="hook-chk-${i}"></div>
       <span class="hook-num">${String(i+1).padStart(2,'0')}</span>
-      <span class="editable-text" style="flex:1" id="hook-var-${i}">${h}</span>
-      <button class="edit-btn" onclick="toggleEdit('hook-var-${i}',this)">✏️</button>
-      <button class="copy-btn" onclick="copyText(document.getElementById('hook-var-${i}').innerText,this)">Copy</button>
-    </div>`).join('');
+      <div style="flex:1;min-width:0;">
+        <span class="editable-text" style="display:block" id="hook-var-${i}" onclick="event.stopPropagation()">${h}</span>
+        ${sc.verdict ? `<span style="font-size:10px;color:var(--t3);">${sc.verdict}</span>` : ''}
+      </div>
+      <div class="hook-score">
+        ${score ? `<span class="score-badge ${scoreClass}">${scoreStr}</span>` : ''}
+        ${sc.curiosity ? `<span style="font-size:10px;color:var(--t3);">${sc.curiosity}</span>` : ''}
+      </div>
+      <button class="edit-btn" onclick="event.stopPropagation();toggleEdit('hook-var-${i}',this)">✏️</button>
+      <button class="copy-btn" onclick="event.stopPropagation();copyText(document.getElementById('hook-var-${i}').innerText,this)">Copy</button>
+    </div>`;
+  }).join('');
+
+  // Set image prompt
+  if (r.image_prompt) {
+    document.getElementById('img-prompt-display').textContent = '📸 Suggested prompt: ' + r.image_prompt;
+    document.getElementById('img-custom-prompt').placeholder = r.image_prompt;
+  }
 
   // Analysis
   const a = r.analysis || {};
@@ -1123,6 +1313,175 @@ function toast(msg, ok) {
 }
 
 renderLibrary();
+
+const BACKEND = 'https://creativeiq.up.railway.app';
+
+// ─── HOOK CHECKBOXES ───────────────────────────────
+let selectedHooks = new Set();
+
+function toggleHookCheck(i) {
+  const wrap = document.getElementById('hook-wrap-' + i);
+  if (!wrap) return;
+  if (selectedHooks.has(i)) { selectedHooks.delete(i); wrap.classList.remove('checked'); }
+  else { selectedHooks.add(i); wrap.classList.add('checked'); }
+  const count = selectedHooks.size;
+  const countEl = document.getElementById('selected-count');
+  const btn = document.getElementById('gen-scripts-btn');
+  if (countEl) countEl.textContent = count + ' hook' + (count !== 1 ? 's' : '') + ' selected';
+  if (btn) btn.disabled = count === 0;
+}
+
+// ─── MULTI SCRIPT ──────────────────────────────────
+async function generateMultiScripts() {
+  if (!currentResults || selectedHooks.size === 0) { toast('Pehle hooks select karein'); return; }
+  const hooks = Array.from(selectedHooks).map(i => document.getElementById('hook-var-'+i)?.innerText || currentResults.hook_variations[i]);
+  const btn = document.getElementById('gen-scripts-btn');
+  btn.disabled = true; btn.textContent = '⏳ Generating...';
+  try {
+    const res = await fetch(BACKEND + '/multi-scripts', {
+      method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({niche: currentResults.niche, selected_hooks: hooks, language: currentResults.lang||'english'})
+    });
+    if (!res.ok) throw new Error('Server error ' + res.status);
+    const data = await res.json();
+    renderMultiScripts(data.scripts||[]);
+    toast('Scripts ready!', true);
+  } catch(e) { toast('Error: ' + e.message); }
+  finally { btn.disabled=false; btn.textContent='🎬 Generate Scripts for Selected Hooks'; }
+}
+
+function renderMultiScripts(scripts) {
+  const el = document.getElementById('multi-scripts-result');
+  if (!scripts.length) { el.style.display='none'; return; }
+  const secColors = {HOOK:'var(--blue)',PROBLEM:'var(--red)',SOLUTION:'var(--green)',CTA:'var(--yellow)'};
+  el.style.display='block';
+  el.innerHTML = `<div style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--t1);">📄 ${scripts.length} Scripts Generated</div>` +
+    scripts.map((s,idx) => `
+      <div class="mscript-card">
+        <div class="mscript-head">
+          <span class="mscript-hook-text">"${s.hook}"</span>
+          <button onclick="copyScriptText(${idx})" style="font-size:11px;padding:3px 10px;background:var(--blue);color:#fff;border:none;border-radius:4px;cursor:pointer;font-family:'DM Sans',sans-serif;">📋 Copy</button>
+        </div>
+        <div class="mscript-body">
+          ${(s.script||[]).map(sec => `
+            <div style="margin-bottom:8px;padding:10px;background:var(--bg2);border-radius:var(--r-sm);border-left:3px solid ${secColors[sec.section]||'var(--blue)'};">
+              <div style="font-size:10px;font-weight:700;color:${secColors[sec.section]||'var(--blue)'};margin-bottom:4px;">${sec.section} · ${sec.time} · ${sec.duration}</div>
+              <div style="font-size:12px;color:var(--t1);margin-bottom:3px;"><b>Say:</b> ${sec.words}</div>
+              <div style="font-size:11px;color:var(--t2);"><b>Show:</b> ${sec.visual}</div>
+            </div>`).join('')}
+        </div>
+      </div>`).join('');
+  window._multiScripts = scripts;
+}
+
+function copyScriptText(idx) {
+  const s = (window._multiScripts||[])[idx];
+  if (!s) return;
+  const text = `HOOK: ${s.hook}\n\n` + (s.script||[]).map(sec => `[${sec.section}] ${sec.time}\nSAY: ${sec.words}\nSHOW: ${sec.visual}`).join('\n\n');
+  navigator.clipboard.writeText(text);
+  toast('Copied!', true);
+}
+
+// ─── WHATSAPP SHARE ────────────────────────────────
+function shareWhatsApp() {
+  if (!currentResults) { toast('Pehle analysis karein'); return; }
+  const brief = document.getElementById('brief-block')?.innerText || currentResults.ugc_brief || '';
+  const text = `🎬 *CreativeIQ — UGC Brief*\n\nNiche: ${currentResults.niche}\n\n${brief}\n\n_Powered by Zidish CreativeIQ_`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text));
+}
+
+// ─── COMPETITOR SPY ────────────────────────────────
+async function runCompetitorSpy() {
+  const url = document.getElementById('comp-url').value.trim();
+  const niche = document.getElementById('comp-niche').value.trim() || 'general';
+  if (!url) { toast('Competitor URL dalen'); return; }
+  const btn = document.getElementById('comp-btn');
+  btn.disabled=true; btn.textContent='⏳ Analyzing...';
+  document.getElementById('comp-empty').style.display='none';
+  document.getElementById('comp-loading').style.display='flex';
+  document.getElementById('comp-result').style.display='none';
+  try {
+    const res = await fetch(BACKEND + '/competitor-spy', {
+      method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({page_url:url, niche})
+    });
+    if (!res.ok) throw new Error('Server error ' + res.status);
+    const data = await res.json();
+    renderCompetitorResult(data);
+    toast('Competitor analyzed!', true);
+  } catch(e) {
+    document.getElementById('comp-empty').style.display='flex';
+    toast('Error: ' + e.message);
+  } finally {
+    btn.disabled=false; btn.textContent='🕵️ Spy on Competitor';
+    document.getElementById('comp-loading').style.display='none';
+  }
+}
+
+function renderCompetitorResult(d) {
+  const el = document.getElementById('comp-result');
+  el.style.display='block';
+  el.innerHTML = `
+    <div style="margin-bottom:16px;">
+      <div style="font-size:16px;font-weight:700;margin-bottom:4px;">${d.page_name||'Competitor'}</div>
+      <div style="font-size:12px;color:var(--t2);">Spend: <b style="color:var(--t1)">${d.estimated_ad_spend||'–'}</b> · Formats: ${(d.ad_formats||[]).join(', ')}</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-section-title">🪝 Top Hooks They Use</div>
+      ${(d.top_hooks||[]).map(h=>`
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:8px;">
+          <div style="font-size:13px;color:var(--t1);margin-bottom:4px;">"${h.hook}"</div>
+          <div style="display:flex;gap:8px;">
+            <span style="font-size:10px;font-weight:600;background:var(--blue-dim);color:var(--blue);padding:2px 8px;border-radius:10px;">${h.angle}</span>
+            <span style="font-size:10px;color:var(--t3);">${h.estimated_performance}</span>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="comp-card">
+      <div class="comp-section-title">✅ Gaps You Can Exploit</div>
+      ${(d.gaps_you_can_exploit||[]).map(g=>`<div class="gap-item">${g}</div>`).join('')}
+    </div>
+    <div class="comp-card">
+      <div class="comp-section-title">⚡ Counter Hooks for You</div>
+      ${(d.recommended_counter_hooks||[]).map((h,i)=>`
+        <div class="counter-hook">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--blue);flex-shrink:0;">${String(i+1).padStart(2,'0')}</span>
+          <span style="flex:1;font-size:13px;">${h}</span>
+          <button onclick="copyText('${h.replace(/'/g,"\\'")}',this)" style="font-size:11px;padding:2px 8px;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--t2);cursor:pointer;font-family:'DM Sans',sans-serif;">Copy</button>
+        </div>`).join('')}
+    </div>
+    ${d.insight?`<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px;font-size:13px;color:var(--t2);line-height:1.6;"><b style="color:var(--t1);">💡 Strategic Insight</b><br>${d.insight}</div>`:''}`;
+}
+
+// ─── IMAGE GENERATION ──────────────────────────────
+async function generateImage() {
+  if (!currentResults) { toast('Pehle analysis karein'); return; }
+  const btn = document.getElementById('gen-img-btn');
+  const customPrompt = document.getElementById('img-custom-prompt').value.trim();
+  const basePrompt = currentResults.image_prompt || `Professional product ad for ${currentResults.niche}`;
+  const finalPrompt = customPrompt ? basePrompt + ', ' + customPrompt : basePrompt;
+  btn.disabled=true; btn.textContent='⏳ Generating... (30-60 sec)';
+  try {
+    const res = await fetch(BACKEND + '/generate-image', {
+      method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({prompt:finalPrompt, niche:currentResults.niche})
+    });
+    if (!res.ok) throw new Error('Server error ' + res.status);
+    const data = await res.json();
+    if (data.image_b64) {
+      const img = document.getElementById('img-result');
+      img.src = 'data:image/jpeg;base64,' + data.image_b64;
+      img.style.display='block';
+      document.getElementById('img-placeholder').style.display='none';
+      toast('Image ready!', true);
+    } else {
+      document.getElementById('img-prompt-display').textContent =
+        '✅ Prompt ready — Railway mein HF_API_KEY add karein (huggingface.co → Settings → Access Tokens → New Token)';
+      toast('HF_API_KEY add karein Railway mein');
+    }
+  } catch(e) { toast('Error: ' + e.message); }
+  finally { btn.disabled=false; btn.textContent='✨ Generate Image Ad'; }
+}
 
 // ——— FEEDBACK ———
 let fbStarVal = 0;
