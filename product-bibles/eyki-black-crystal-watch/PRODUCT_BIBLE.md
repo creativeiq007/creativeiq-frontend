@@ -13,7 +13,7 @@
 | Brand on dial | **EYKI** (white sans-serif caps, 12 o'clock area) |
 | Product type | Women's analog quartz bracelet watch |
 | Hero colourway | All-black (gunmetal-black IP plated case + bracelet, black dial) |
-| Secondary colourway (reference only) | Silver case/bracelet with royal-blue dial — `source/00-variant-silver-blue.jpg` |
+| Sister product | Silver / royal-blue version has its own bible: `../eyki-silver-blue-crystal-watch/` |
 | Movement | Quartz (printed "QUARTZ" above 6 o'clock) |
 | Positioning | Affordable fashion / "everyday luxury" gift watch for women |
 | Vibe | Sleek, dark, sparkly, elegant, night-out glam |
@@ -135,7 +135,6 @@ extra fingers, warped text, misspelled logo, watermark, text overlay
 
 | File | What it shows | Use for |
 |---|---|---|
-| `00-variant-silver-blue.jpg` | Silver / blue colourway | Future variant only |
 | `01-front-palm.jpg` | Front, big face | Dial detail |
 | `02-full-length-palm.jpg` | Full watch length | Proportions |
 | `03-side-profile-crown.jpg` | Side, crown | Case thickness, crown |
